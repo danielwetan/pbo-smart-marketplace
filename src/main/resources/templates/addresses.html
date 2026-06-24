@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Alamat')}"></head>
+<body class="bg-gray-50 min-h-screen">
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="max-w-3xl mx-auto px-4 py-6 grid md:grid-cols-2 gap-6">
+    <div>
+        <h1 class="text-xl font-bold text-slate-800 mb-4">Daftar Alamat</h1>
+        <p th:if="${alamatList.isEmpty()}" class="text-gray-500 text-sm">Belum ada alamat tersimpan.</p>
+        <div th:each="alamat : ${alamatList}" class="bg-white border rounded-lg p-4 mb-3">
+            <div class="flex justify-between">
+                <p class="font-semibold text-slate-800" th:text="${alamat.namaLabel}">Label</p>
+                <form th:action="@{'/alamat/' + ${alamat.id} + '/hapus'}" method="post">
+                    <button type="submit" class="text-xs text-red-600 underline">Hapus</button>
+                </form>
+            </div>
+            <p class="text-sm text-gray-600" th:text="${alamat.alamatLengkap}">Alamat lengkap</p>
+        </div>
+    </div>
+
+    <div>
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Tambah Alamat</h2>
+        <form action="/alamat" method="post" class="bg-white border rounded-lg p-4 space-y-3">
+            <input name="namaLabel" type="text" placeholder="Label (mis. Rumah, Kantor)" required class="w-full border rounded px-3 py-2">
+            <input name="jalan" type="text" placeholder="Jalan / Detail" required class="w-full border rounded px-3 py-2">
+            <input name="kota" type="text" placeholder="Kota" required class="w-full border rounded px-3 py-2">
+            <input name="provinsi" type="text" placeholder="Provinsi" required class="w-full border rounded px-3 py-2">
+            <input name="kodePos" type="text" placeholder="Kode Pos" required class="w-full border rounded px-3 py-2">
+            <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">Simpan Alamat</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

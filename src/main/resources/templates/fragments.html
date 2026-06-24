@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(judul)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${judul} + ' - Smart Marketplace'">Smart Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<nav th:fragment="nav" class="bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4 flex-wrap">
+        <a href="/" class="text-lg font-bold whitespace-nowrap">Smart Marketplace</a>
+        <form action="/" method="get" class="flex-1 min-w-[180px]">
+            <input type="text" name="q" th:value="${q}" placeholder="Cari produk..."
+                   class="w-full rounded px-3 py-1.5 text-slate-900 text-sm">
+        </form>
+        <div class="flex items-center gap-3 text-sm">
+            <th:block th:if="${role == null}">
+                <a href="/login" class="hover:underline">Login</a>
+                <a href="/register" class="bg-indigo-600 px-3 py-1.5 rounded">Daftar</a>
+            </th:block>
+            <th:block th:if="${role == 'BUYER'}">
+                <a href="/keranjang" class="hover:underline">Keranjang (<span th:text="${cartCount}">0</span>)</a>
+                <a href="/pesanan" class="hover:underline">Pesanan</a>
+                <a href="/alamat" class="hover:underline">Alamat</a>
+                <span class="text-slate-300 hidden sm:inline" th:text="'Hai, ' + ${currentUser.nama}">Hai</span>
+                <a href="/logout" class="hover:underline">Logout</a>
+            </th:block>
+            <th:block th:if="${role == 'SELLER'}">
+                <a href="/seller" class="hover:underline">Dashboard</a>
+                <a href="/seller/kategori" class="hover:underline">Kategori</a>
+                <span class="text-slate-300 hidden sm:inline" th:text="'Toko: ' + ${currentUser.namaToko}">Toko</span>
+                <a href="/logout" class="hover:underline">Logout</a>
+            </th:block>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard Toko')}"></head>
+<body class="bg-gray-50 min-h-screen">
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="max-w-5xl mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-bold text-slate-800">Produk Toko Saya</h1>
+        <a href="/seller/produk/baru" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 text-sm">+ Tambah Produk</a>
+    </div>
+
+    <div th:if="${produkList.isEmpty()}" class="bg-white border rounded-lg p-6 text-center text-gray-500">
+        Belum ada produk. Silakan tambah produk baru.
+    </div>
+
+    <div th:unless="${produkList.isEmpty()}" class="bg-white border rounded-lg overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-gray-100 text-left text-gray-600">
+            <tr>
+                <th class="p-3">Nama</th>
+                <th class="p-3">Kategori</th>
+                <th class="p-3">Harga</th>
+                <th class="p-3">Stok</th>
+                <th class="p-3 text-right">Aksi</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${produkList}" class="border-t">
+                <td class="p-3 font-medium text-slate-800" th:text="${p.nama}">Nama</td>
+                <td class="p-3 text-gray-600" th:text="${p.category != null ? p.category.nama : '-'}">Kategori</td>
+                <td class="p-3" th:text="'Rp ' + ${#numbers.formatInteger(p.harga, 1, 'POINT')}">Rp 0</td>
+                <td class="p-3" th:text="${p.stok}">0</td>
+                <td class="p-3 text-right space-x-2">
+                    <a th:href="@{'/seller/produk/' + ${p.id} + '/edit'}" class="text-indigo-600 underline">Edit</a>
+                    <form th:action="@{'/seller/produk/' + ${p.id} + '/hapus'}" method="post" class="inline">
+                        <button type="submit" class="text-red-600 underline">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

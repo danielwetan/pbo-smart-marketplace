@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Detail Produk')}"></head>
+<body class="bg-gray-50 min-h-screen">
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="max-w-5xl mx-auto px-4 py-6">
+    <a href="/" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke katalog</a>
+
+    <div class="bg-white border rounded-lg p-6 grid md:grid-cols-2 gap-6 mt-3">
+        <img th:src="${produk.gambarUrl}" alt="" class="w-full h-72 object-cover bg-gray-100 rounded">
+        <div>
+            <p class="text-sm text-gray-500" th:text="${produk.category != null ? produk.category.nama : 'Umum'}">Kategori</p>
+            <h1 class="text-2xl font-bold text-slate-800" th:text="${produk.nama}">Nama Produk</h1>
+            <p class="text-2xl text-indigo-600 font-bold mt-2" th:text="'Rp ' + ${#numbers.formatInteger(produk.harga, 1, 'POINT')}">Rp 0</p>
+            <p class="text-sm text-gray-500 mt-1" th:text="'Stok tersedia: ' + ${produk.stok}">Stok</p>
+            <p class="text-sm text-gray-700 mt-1" th:if="${produk.seller != null}" th:text="'Penjual: ' + ${produk.seller.namaToko}">Penjual</p>
+            <p class="mt-4 text-gray-700 leading-relaxed" th:text="${produk.deskripsi}">Deskripsi</p>
+
+            <form th:if="${role == 'BUYER'}" action="/keranjang/tambah" method="post" class="mt-6 flex items-center gap-3">
+                <input type="hidden" name="produkId" th:value="${produk.id}">
+                <input type="number" name="jumlah" value="1" min="1" th:max="${produk.stok}"
+                       class="w-20 border rounded px-2 py-2">
+                <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded hover:bg-indigo-700"
+                        th:disabled="${produk.stok == 0}" th:text="${produk.stok == 0} ? 'Stok Habis' : 'Tambah ke Keranjang'">Tambah</button>
+            </form>
+            <p th:if="${role != 'BUYER'}" class="mt-6 text-sm text-gray-500">
+                <a href="/login" class="text-indigo-600 underline">Login sebagai pembeli</a> untuk membeli produk ini.
+            </p>
+        </div>
+    </div>
+</main>
+</body>
+</html>

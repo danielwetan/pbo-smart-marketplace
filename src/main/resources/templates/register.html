@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Daftar')}"></head>
+<body class="bg-gray-50 min-h-screen">
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="max-w-md mx-auto px-4 py-10">
+    <div class="bg-white border rounded-lg p-6">
+        <h1 class="text-xl font-bold text-slate-800 mb-4">Daftar Akun</h1>
+        <p th:if="${error}" class="bg-red-100 text-red-700 text-sm p-2 rounded mb-3" th:text="${error}">error</p>
+        <form action="/register" method="post" class="space-y-3">
+            <div class="flex gap-4 text-sm">
+                <label class="flex items-center gap-2">
+                    <input type="radio" name="role" value="BUYER" checked onchange="toggleToko(false)"> Pembeli
+                </label>
+                <label class="flex items-center gap-2">
+                    <input type="radio" name="role" value="SELLER" onchange="toggleToko(true)"> Penjual
+                </label>
+            </div>
+            <input name="nama" type="text" placeholder="Nama Lengkap" required class="w-full border rounded px-3 py-2">
+            <input name="email" type="email" placeholder="Email" required class="w-full border rounded px-3 py-2">
+            <input name="password" type="password" placeholder="Password" required class="w-full border rounded px-3 py-2">
+            <input name="noTelepon" type="text" placeholder="No. Telepon" class="w-full border rounded px-3 py-2">
+            <div id="tokoFields" class="space-y-3 hidden border-t pt-3">
+                <p class="text-sm text-gray-500">Data Toko (untuk Penjual)</p>
+                <input name="namaToko" type="text" placeholder="Nama Toko" class="w-full border rounded px-3 py-2">
+                <input name="deskripsiToko" type="text" placeholder="Deskripsi Toko" class="w-full border rounded px-3 py-2">
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">Daftar</button>
+        </form>
+        <p class="text-sm text-gray-500 mt-3">Sudah punya akun?
+            <a href="/login" class="text-indigo-600 underline">Login</a></p>
+    </div>
+</main>
+<script>
+    function toggleToko(show) {
+        document.getElementById('tokoFields').classList.toggle('hidden', !show);
+    }
+</script>
+</body>
+</html>

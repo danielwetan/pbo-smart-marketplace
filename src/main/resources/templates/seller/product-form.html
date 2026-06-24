@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Form Produk')}"></head>
+<body class="bg-gray-50 min-h-screen">
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="max-w-xl mx-auto px-4 py-6">
+    <a href="/seller" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke dashboard</a>
+    <h1 class="text-xl font-bold text-slate-800 my-3" th:text="${produk == null ? 'Tambah Produk' : 'Edit Produk'}">Form Produk</h1>
+
+    <form method="post" class="bg-white border rounded-lg p-5 space-y-3"
+          th:action="${produk == null ? '/seller/produk' : '/seller/produk/' + produk.id}">
+        <div>
+            <label class="block text-sm text-gray-600 mb-1">Nama Produk</label>
+            <input name="nama" type="text" required class="w-full border rounded px-3 py-2"
+                   th:value="${produk != null ? produk.nama : ''}">
+        </div>
+        <div>
+            <label class="block text-sm text-gray-600 mb-1">Deskripsi</label>
+            <textarea name="deskripsi" rows="3" required class="w-full border rounded px-3 py-2"
+                      th:text="${produk != null ? produk.deskripsi : ''}"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Harga (Rp)</label>
+                <input name="harga" type="number" step="any" min="0" required class="w-full border rounded px-3 py-2"
+                       th:value="${produk != null ? produk.harga : ''}">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Stok</label>
+                <input name="stok" type="number" min="0" required class="w-full border rounded px-3 py-2"
+                       th:value="${produk != null ? produk.stok : ''}">
+            </div>
+        </div>
+        <div>
+            <label class="block text-sm text-gray-600 mb-1">URL Gambar</label>
+            <input name="gambarUrl" type="text" class="w-full border rounded px-3 py-2"
+                   placeholder="https://..." th:value="${produk != null ? produk.gambarUrl : ''}">
+        </div>
+        <div>
+            <label class="block text-sm text-gray-600 mb-1">Kategori</label>
+            <select name="kategoriId" class="w-full border rounded px-3 py-2">
+                <option value="">- Pilih Kategori -</option>
+                <option th:each="k : ${kategoriList}" th:value="${k.id}" th:text="${k.nama}"
+                        th:selected="${produk != null and produk.category != null and produk.category.id == k.id}"></option>
+            </select>
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">Simpan</button>
+    </form>
+</main>
+</body>
+</html>
